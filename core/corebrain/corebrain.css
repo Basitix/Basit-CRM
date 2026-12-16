@@ -1,0 +1,273 @@
+/* =========================================================================
+   CoreBrain — Shared Core Identity Component (Zero-Dependency, Reusable)
+   Strict monochrome idle + vivid orange active. Never in a card or colored box.
+   ========================================================================= */
+
+:root {
+  --cb-stroke: #8a93a3;
+  --cb-bridge: #b8c0ce;
+  --cb-node: #6d7687;
+  --cb-node-ring: transparent;
+  --cb-hover-stroke: #2c323f;
+  --cb-hover-node: #111318;
+  --cb-hover-facet: rgba(17, 19, 24, 0.05);
+
+  --cb-active-primary: #ff7a18;
+  --cb-active-highlight: #ffb347;
+  --cb-active-facet: rgba(255, 122, 24, 0.22);
+  --cb-active-glow: rgba(255, 122, 24, 0.5);
+
+  --cb-done-primary: #ff9d42;
+  --cb-done-facet: rgba(255, 157, 66, 0.22);
+  --cb-done-glow: rgba(255, 157, 66, 0.42);
+
+  --cb-err-primary: #ef4444;
+  --cb-err-highlight: #fca5a5;
+  --cb-err-facet: rgba(239, 68, 68, 0.22);
+  --cb-err-glow: rgba(239, 68, 68, 0.52);
+
+  --cb-reconnect-primary: #f59e0b;
+  --cb-reconnect-highlight: #fcd34d;
+  --cb-reconnect-facet: rgba(245, 158, 11, 0.22);
+  --cb-reconnect-glow: rgba(245, 158, 11, 0.48);
+
+  --cb-offline-primary: #b94a4a;
+  --cb-offline-facet: rgba(185, 74, 74, 0.18);
+  --cb-offline-glow: rgba(185, 74, 74, 0.36);
+}
+
+:root[data-theme="dark"] {
+  --cb-stroke: #565f70;
+  --cb-bridge: #383e4d;
+  --cb-node: #6f788c;
+  --cb-node-ring: transparent;
+  --cb-hover-stroke: #b9c1d0;
+  --cb-hover-node: #eceef2;
+  --cb-hover-facet: rgba(236, 238, 242, 0.06);
+
+  --cb-active-glow: rgba(255, 122, 24, 0.62);
+  --cb-done-glow: rgba(255, 157, 66, 0.52);
+  --cb-err-highlight: #f87171;
+  --cb-err-glow: rgba(239, 68, 68, 0.58);
+  --cb-reconnect-glow: rgba(245, 158, 11, 0.56);
+  --cb-offline-primary: #c95656;
+  --cb-offline-glow: rgba(201, 86, 86, 0.44);
+}
+
+/* Transparent mount — never a card, never a colored container */
+.cb-mount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  user-select: none;
+}
+
+.cb-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  --cb-edge-w: 0.95px;
+  --cb-bridge-w: 0.7px;
+  --cb-pulse-w: 1.5px;
+  --cb-glow-r: 3px;
+}
+
+.cb-svg .cb-edge-secondary {
+  opacity: 0.42;
+}
+
+.cb-svg .cb-node-sat {
+  opacity: 0.65;
+}
+
+.cb-svg .cb-bridge-line {
+  stroke: var(--cb-bridge);
+  stroke-width: var(--cb-bridge-w);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 220ms ease;
+}
+
+.cb-svg .cb-bridge-pulse {
+  fill: none;
+  stroke: var(--cb-active-highlight);
+  stroke-width: var(--cb-pulse-w);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 28 110;
+  stroke-dashoffset: 28;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px var(--cb-active-primary));
+}
+
+.cb-svg .cb-bridge.pulse-forward .cb-bridge-pulse {
+  animation: cb-synaptic-forward 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cb-svg .cb-bridge.pulse-reverse .cb-bridge-pulse {
+  animation: cb-synaptic-reverse 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cb-synaptic-forward {
+  0%   { stroke-dashoffset: 28; opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { stroke-dashoffset: -102; opacity: 0; }
+}
+
+@keyframes cb-synaptic-reverse {
+  0%   { stroke-dashoffset: -102; opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { stroke-dashoffset: 28; opacity: 0; }
+}
+
+.cb-svg .cb-region {
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+
+.cb-svg .cb-facet {
+  fill: transparent;
+  stroke: none;
+  transition: fill 220ms ease;
+}
+
+.cb-svg .cb-edge {
+  stroke: var(--cb-stroke);
+  stroke-width: var(--cb-edge-w);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: stroke 220ms ease, opacity 220ms ease;
+}
+
+.cb-svg .cb-node {
+  fill: var(--cb-node);
+  stroke: var(--cb-node-ring);
+  stroke-width: 0;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: fill 220ms ease;
+}
+
+/* Live typing pulse */
+.cb-svg .cb-region.is-pulse {
+  filter: drop-shadow(0 0 calc(var(--cb-glow-r) * 0.75) var(--cb-active-glow));
+  animation: cb-typing-pulse 420ms ease-out;
+}
+.cb-svg .cb-region.is-pulse .cb-facet { fill: rgba(255, 122, 24, 0.16); }
+.cb-svg .cb-region.is-pulse .cb-edge { stroke: var(--cb-active-primary); }
+.cb-svg .cb-region.is-pulse .cb-node { fill: var(--cb-active-primary); }
+.cb-svg .cb-region.is-pulse .cb-node-hub { fill: var(--cb-active-highlight); }
+
+/* Active working state */
+.cb-svg .cb-region.is-active {
+  filter: drop-shadow(0 0 var(--cb-glow-r) var(--cb-active-glow));
+  animation: cb-node-pulse 1350ms ease-in-out infinite;
+}
+.cb-svg .cb-region.is-active .cb-facet { fill: var(--cb-active-facet); }
+.cb-svg .cb-region.is-active .cb-edge { stroke: var(--cb-active-primary); }
+.cb-svg .cb-region.is-active .cb-node { fill: var(--cb-active-primary); }
+.cb-svg .cb-region.is-active .cb-node-hub { fill: var(--cb-active-highlight); }
+
+/* Done completion flash */
+.cb-svg .cb-region.is-done {
+  filter: drop-shadow(0 0 calc(var(--cb-glow-r) * 0.75) var(--cb-done-glow));
+}
+.cb-svg .cb-region.is-done .cb-facet { fill: var(--cb-done-facet); }
+.cb-svg .cb-region.is-done .cb-edge { stroke: var(--cb-done-primary); }
+.cb-svg .cb-region.is-done .cb-node { fill: var(--cb-done-primary); }
+
+/* Error state */
+.cb-svg .cb-region.is-error {
+  filter: drop-shadow(0 0 var(--cb-glow-r) var(--cb-err-glow));
+}
+.cb-svg .cb-region.is-error .cb-facet { fill: var(--cb-err-facet); }
+.cb-svg .cb-region.is-error .cb-edge { stroke: var(--cb-err-primary); }
+.cb-svg .cb-region.is-error .cb-node { fill: var(--cb-err-primary); }
+.cb-svg .cb-region.is-error .cb-node-hub { fill: var(--cb-err-highlight); }
+
+/* Connection states on brainstem */
+.cb-svg .cb-region.is-connecting {
+  filter: drop-shadow(0 0 var(--cb-glow-r) var(--cb-active-glow));
+  animation: cb-stem-connect 1500ms ease-in-out infinite;
+}
+.cb-svg .cb-region.is-connecting .cb-facet { fill: var(--cb-active-facet); }
+.cb-svg .cb-region.is-connecting .cb-edge { stroke: var(--cb-active-primary); }
+.cb-svg .cb-region.is-connecting .cb-node { fill: var(--cb-active-primary); }
+.cb-svg .cb-region.is-connecting .cb-node-hub { fill: var(--cb-active-highlight); }
+
+.cb-svg .cb-region.is-reconnecting {
+  filter: drop-shadow(0 0 var(--cb-glow-r) var(--cb-reconnect-glow));
+  animation: cb-stem-reconnect 620ms ease-in-out infinite;
+}
+.cb-svg .cb-region.is-reconnecting .cb-facet { fill: var(--cb-reconnect-facet); }
+.cb-svg .cb-region.is-reconnecting .cb-edge { stroke: var(--cb-reconnect-primary); }
+.cb-svg .cb-region.is-reconnecting .cb-node { fill: var(--cb-reconnect-primary); }
+.cb-svg .cb-region.is-reconnecting .cb-node-hub { fill: var(--cb-reconnect-highlight); }
+
+.cb-svg.is-offline .cb-region:not([data-region="stem"]):not(.is-active):not(.is-error),
+.cb-svg.is-offline .cb-bridges-layer {
+  opacity: 0.44;
+}
+.cb-svg .cb-region.is-offline-stem {
+  filter: drop-shadow(0 0 calc(var(--cb-glow-r) * 0.65) var(--cb-offline-glow));
+}
+.cb-svg .cb-region.is-offline-stem .cb-facet { fill: var(--cb-offline-facet); }
+.cb-svg .cb-region.is-offline-stem .cb-edge { stroke: var(--cb-offline-primary); }
+.cb-svg .cb-region.is-offline-stem .cb-node { fill: var(--cb-offline-primary); }
+
+@keyframes cb-node-pulse {
+  0%, 100% { opacity: 0.78; }
+  50%      { opacity: 1; }
+}
+@keyframes cb-typing-pulse {
+  0%   { opacity: 0.72; }
+  35%  { opacity: 1; }
+  100% { opacity: 0.86; }
+}
+@keyframes cb-stem-connect {
+  0%, 100% { opacity: 0.58; }
+  50%      { opacity: 1; }
+}
+@keyframes cb-stem-reconnect {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-svg .cb-region.is-active,
+  .cb-svg .cb-region.is-pulse,
+  .cb-svg .cb-region.is-connecting,
+  .cb-svg .cb-region.is-reconnecting {
+    animation: none !important;
+    opacity: 1;
+  }
+  .cb-svg .cb-bridge-pulse {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+:root[data-reduced-motion="true"] .cb-svg .cb-region.is-active,
+:root[data-reduced-motion="true"] .cb-svg .cb-region.is-pulse,
+:root[data-reduced-motion="true"] .cb-svg .cb-region.is-connecting,
+:root[data-reduced-motion="true"] .cb-svg .cb-region.is-reconnecting {
+  animation: none !important;
+  opacity: 1;
+}
+:root[data-reduced-motion="true"] .cb-svg .cb-bridge-pulse {
+  animation: none !important;
+  opacity: 0 !important;
+}

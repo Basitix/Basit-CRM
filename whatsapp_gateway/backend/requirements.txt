@@ -1,0 +1,14 @@
+Flask>=3.1,<4
+Flask-SQLAlchemy>=3.1,<4
+Flask-CORS>=5.0,<6
+SQLAlchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+celery>=5.4,<6
+redis>=6.1.0,<7
+requests>=2.32,<3
+python-dotenv>=1.0
+waitress>=3.0,<4
+orjson>=3.10,<4
+gunicorn>=23.0,<24
+docker>=7.1,<8
+pytest>=8.3,<9

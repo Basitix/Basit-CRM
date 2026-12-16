@@ -1,0 +1,4 @@
+name: whatsapp_gateway
+
+include:
+  - path: ./whatsapp_gateway/docker-compose.yml

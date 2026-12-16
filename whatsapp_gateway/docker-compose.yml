@@ -1,0 +1,185 @@
+name: whatsapp_gateway
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wa_mirror_postgres
+    restart: unless-stopped
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-crm_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_strong_password}
+      POSTGRES_DB: crm_mirror
+    # Write init-db.sql at container boot instead of bind-mounting ./init-db.sql so moving/renaming the repo never breaks restarts.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        printf '%s\n' "SELECT 'CREATE DATABASE evolution_db' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'evolution_db')\gexec" > /docker-entrypoint-initdb.d/init-db.sql
+        exec docker-entrypoint.sh "$$@"
+      - --
+    command: >
+      postgres
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c work_mem=4MB
+      -c maintenance_work_mem=64MB
+      -c max_connections=50
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crm_admin} -d crm_mirror"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - wa_internal
+
+  redis:
+    image: redis:7-alpine
+    container_name: wa_mirror_redis
+    restart: unless-stopped
+    mem_limit: 384m
+    memswap_limit: 384m
+    command: >
+      redis-server
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+      --appendonly no
+      --requirepass ${REDIS_PASSWORD:-changeme_redis_password}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-changeme_redis_password}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - wa_internal
+
+  evolution-api:
+    build:
+      context: ./evolution
+      dockerfile: Dockerfile
+    container_name: wa_mirror_evolution
+    restart: unless-stopped
+    mem_limit: 2048m
+    memswap_limit: 2048m
+    env_file:
+      - .env.production
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=1536"
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_LOCAL_ENABLED: "false"
+      STORE_MESSAGES: "false"
+      STORE_CONTACTS: "false"
+      STORE_CHATS: "false"
+      SYNC_FULL_HISTORY: "false"
+      IGNORE_GROUPS: "true"
+      WEBHOOK_BASE64: "false"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - evolution_instances:/evolution/instances
+    ports:
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    networks:
+      wa_internal:
+        aliases:
+          - evolution-api
+
+  backend-router:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: wa_mirror_flask
+    restart: unless-stopped
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    env_file:
+      - .env.production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      evolution-api:
+        condition: service_healthy
+    volumes:
+      - media_storage:/data/whatsapp_media
+    ports:
+      - "5001:5000"
+    command: >
+      waitress-serve
+      --threads=6
+      --connection-limit=100
+      --channel-timeout=30
+      --host=0.0.0.0
+      --port=5000
+      --call
+      app:create_app
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      wa_internal:
+        aliases:
+          - backend-router
+          - flask-backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:5001
+        VITE_DEV_CONSOLE_API_KEY: ${DEV_CONSOLE_API_KEY:-}
+    container_name: wa_mirror_frontend
+    restart: unless-stopped
+    mem_limit: 48m
+    memswap_limit: 48m
+    depends_on:
+      - backend-router
+    ports:
+      - "5173:5173"
+    networks:
+      - wa_internal
+
+volumes:
+  postgres_data:
+  redis_data:
+  evolution_instances:
+  media_storage:
+
+networks:
+  wa_internal:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
+          gateway: 172.18.0.1
+        - subnet: fd00:7761::/64

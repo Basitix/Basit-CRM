@@ -1,0 +1,159 @@
+[
+  {
+    "column": "custom__finishing",
+    "label": "التشطيب / Finishing",
+    "data_type": "select",
+    "required": false,
+    "private": false,
+    "options": [
+      "على الطوب",
+      "محارة",
+      "نصف تشطيب",
+      "3/4 تشطيب",
+      "لوكس",
+      "سوبر لوكس"
+    ]
+  },
+  {
+    "column": "custom__legal_status",
+    "label": "الوضع القانوني / Legal Status",
+    "data_type": "select",
+    "required": false,
+    "private": false,
+    "options": [
+      "مرخص",
+      "تصالح",
+      "رخصة وتصالح",
+      "مسجل شهر عقاري",
+      "مكلفة رسمية",
+      "كردون مباني",
+      "غير مرخص"
+    ]
+  },
+  {
+    "column": "custom__utilities",
+    "label": "المرافق والمميزات / Utilities",
+    "data_type": "multiselect",
+    "required": false,
+    "private": false,
+    "options": [
+      "كهرباء",
+      "مياه",
+      "غاز",
+      "أسانسير",
+      "حصة بالأرض"
+    ]
+  },
+  {
+    "column": "custom__net_area",
+    "label": "صافي المساحة (م²) / Net Area",
+    "data_type": "number",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__installment_avail",
+    "label": "متاح تقسيط / Installments Available",
+    "data_type": "boolean",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__unit_layout",
+    "label": "تقسيمة العقار / Unit Layout",
+    "data_type": "text",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__building_floors",
+    "label": "عدد أدوار العقار / Building Floors",
+    "data_type": "text",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__build_year",
+    "label": "سنة البناء / Build Year",
+    "data_type": "text",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__street_width",
+    "label": "عرض الشارع / Street Width",
+    "data_type": "text",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__building_code",
+    "label": "كود العمارة / الإعلان",
+    "data_type": "text",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__added_date",
+    "label": "تاريخ الإضافة / Date Added",
+    "data_type": "date",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__neighborhood",
+    "label": "المنطقة المحلية / Neighborhood",
+    "data_type": "text",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__dual_transaction",
+    "label": "متاح بيع وإيجار / Dual Sale & Rent",
+    "data_type": "boolean",
+    "required": false,
+    "private": false,
+    "options": []
+  },
+  {
+    "column": "custom__owner_name",
+    "label": "اسم المالك أو الوسيط (سري)",
+    "data_type": "text",
+    "required": false,
+    "private": true,
+    "options": []
+  },
+  {
+    "column": "custom__owner_phone",
+    "label": "رقم المالك أو الوسيط (سري)",
+    "data_type": "text",
+    "required": false,
+    "private": true,
+    "options": []
+  },
+  {
+    "column": "custom__internal_notes",
+    "label": "ملاحظات داخلية / تصوير / عمولة (سري)",
+    "data_type": "multiline",
+    "required": false,
+    "private": true,
+    "options": []
+  },
+  {
+    "column": "custom__media_link",
+    "label": "لينك الميديا / Media Link",
+    "data_type": "link",
+    "required": false,
+    "private": true,
+    "options": []
+  }
+]

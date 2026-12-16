@@ -1,0 +1,4 @@
+[wsl2]
+memory=5GB
+swap=2GB
+autoMemoryReclaim=gradual

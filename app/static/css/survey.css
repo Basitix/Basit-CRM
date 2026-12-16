@@ -1,0 +1,518 @@
+/* Basitix Market-Intelligence Buyer Survey — Mobile-first, RTL Arabic, high contrast (>= 4.5:1) */
+
+:root {
+  --survey-bg: #F6F7F5;
+  --survey-card: #FFFFFF;
+  --survey-ink: #152224;
+  --survey-muted: #46585C;
+  --survey-border: #D8E0DF;
+  --survey-brand: #0F5C5C;
+  --survey-brand-soft: #E6F2F2;
+  --survey-brand-ink: #FFFFFF;
+  --survey-amber-bg: #FFF7E6;
+  --survey-amber-border: #D97706;
+  --survey-amber-ink: #8A3D00;
+  --survey-star-idle: #CBD5D4;
+  --survey-star-active: #0F5C5C;
+  --survey-radius: 16px;
+  --survey-font: "Cairo", "Readex Pro", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body.sv-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--survey-bg);
+  color: var(--survey-ink);
+  font-family: var(--survey-font);
+  font-size: 16px;
+  line-height: 1.55;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sv-shell {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px;
+}
+.sv-topbar[hidden] { display: none; }
+
+.sv-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sv-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--survey-card);
+  border: 1px solid var(--survey-border);
+  flex: 0 0 44px;
+}
+
+.sv-agency {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--survey-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.sv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--survey-border);
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.sv-dot.is-done {
+  background: var(--survey-brand);
+  opacity: 0.45;
+}
+
+.sv-dot.is-active {
+  width: 22px;
+  background: var(--survey-brand);
+}
+
+.sv-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sv-card {
+  background: var(--survey-card);
+  border: 1px solid var(--survey-border);
+  border-radius: var(--survey-radius);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sv-loading {
+  text-align: center;
+  color: var(--survey-muted);
+  padding: 40px 20px;
+}
+
+.sv-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--survey-ink);
+}
+
+.sv-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--survey-muted);
+}
+
+.sv-section-label {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--survey-ink);
+}
+
+/* Stars */
+.sv-stars-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.sv-stars {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-star-btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 54px;
+  border-radius: 12px;
+  border: 1px solid var(--survey-border);
+  background: var(--survey-bg);
+  color: var(--survey-star-idle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.sv-star-btn:focus-visible,
+.sv-chip:focus-visible,
+.sv-choice-card:focus-visible,
+.sv-btn:focus-visible,
+.sv-select:focus-visible,
+.sv-textarea:focus-visible {
+  outline: 2px solid var(--survey-brand);
+  outline-offset: 2px;
+}
+
+.sv-star-btn svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.sv-star-btn.is-active {
+  background: var(--survey-brand-soft);
+  border-color: var(--survey-brand);
+  color: var(--survey-brand);
+}
+
+.sv-star-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--survey-muted);
+}
+
+/* Chips */
+.sv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sv-chip {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--survey-border);
+  background: var(--survey-card);
+  color: var(--survey-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.sv-chip.is-selected {
+  background: var(--survey-brand-soft);
+  border-color: var(--survey-brand);
+  color: var(--survey-brand);
+  font-weight: 600;
+}
+
+.sv-chip.is-negative.is-selected {
+  background: var(--survey-amber-bg);
+  border-color: var(--survey-amber-border);
+  color: var(--survey-amber-ink);
+  font-weight: 600;
+}
+
+/* Single-select cards (S2/S3) */
+.sv-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-choice-card {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--survey-border);
+  background: var(--survey-card);
+  color: var(--survey-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.sv-choice-card.is-selected {
+  background: var(--survey-brand-soft);
+  border-color: var(--survey-brand);
+  color: var(--survey-brand);
+  font-weight: 600;
+}
+
+/* Note & Area picker */
+.sv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-textarea,
+.sv-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--survey-border);
+  background: var(--survey-bg);
+  color: var(--survey-ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.sv-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.sv-hint-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--survey-muted);
+}
+
+.sv-privacy-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--survey-bg);
+  color: var(--survey-muted);
+  font-size: 13px;
+}
+
+/* S2 3-level cascading location filters & live property suggestions */
+.sv-location-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-select:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.sv-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--survey-bg);
+  border: 1px solid var(--survey-border);
+}
+
+.sv-suggestions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-suggest-status,
+.sv-suggest-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--survey-muted);
+}
+
+.sv-prop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-prop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--survey-card);
+  border: 1px solid var(--survey-border);
+}
+
+.sv-prop-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-prop-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--survey-ink);
+  line-height: 1.4;
+}
+
+.sv-prop-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--survey-bg);
+  color: var(--survey-muted);
+  border: 1px solid var(--survey-border);
+}
+
+.sv-prop-badge.is-exact {
+  background: var(--survey-brand-soft);
+  color: var(--survey-brand);
+  border-color: var(--survey-brand);
+}
+
+.sv-prop-loc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--survey-muted);
+}
+
+.sv-prop-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sv-prop-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--survey-brand);
+}
+
+.sv-prop-specs {
+  font-size: 12px;
+  color: var(--survey-muted);
+}
+
+.sv-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--survey-amber-bg);
+  color: var(--survey-amber-ink);
+  font-size: 13px;
+}
+
+/* Primary action button */
+.sv-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sv-btn {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--survey-brand);
+  color: var(--survey-brand-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.sv-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sv-btn-ghost {
+  flex: 0 0 auto;
+  min-width: 76px;
+  background: var(--survey-bg);
+  color: var(--survey-ink);
+  border: 1px solid var(--survey-border);
+}
+
+/* Thank-you / status state */
+.sv-state-box {
+  text-align: center;
+  padding: 32px 20px;
+  align-items: center;
+}
+
+.sv-check-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--survey-brand-soft);
+  color: var(--survey-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.sv-footer {
+  margin-top: auto;
+  padding: 12px 4px 4px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--survey-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sv-privacy-link {
+  color: var(--survey-brand);
+  text-decoration: underline;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
